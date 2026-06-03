@@ -1,27 +1,45 @@
-<div align="center">
-
-# Bir Mehto
-### Flutter & Android Developer · Building apps that just *work*
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-birmehto.netlify.app-0f0f0f?style=flat-square&logo=netlify&logoColor=white)](https://birmehto.netlify.app)
-[![Email](https://img.shields.io/badge/Email-birmehto@gmail.com-0f0f0f?style=flat-square&logo=gmail&logoColor=white)](mailto:birmehto@gmail.com)
-</div>
+<p align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=gradient&text=Bir%20Mehto&fontSize=60&fontAlignY=40" />
+</p>
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=birmehto&label=Views&color=0e75b6&style=flat" />
+  <img src="https://img.shields.io/github/followers/birmehto?color=0e75b6&style=flat" /></p>
 
 ---
 
-I'm a **Mobile Application Developer** who cares about the craft — clean architecture, real-world performance, and code that's still readable six months later. I build with **Flutter & Android**, and I hold the bar high from first commit to production.
+## About
+
+Flutter dev. Building apps that work. Clean code, happy users.
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
-[![Skills](https://skillicons.dev/icons?i=flutter,dart,kotlin,python,androidstudio,firebase,supabase,nodejs,mysql,sqlite,git,github,postman,figma,linux,vscode\&perline=6)](https://skillicons.dev)
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=dart,kotlin,java,python,flutter,firebase,supabase,mysql,git,github,vscode,postman,figma,docker" />
+</p>
 
 ---
 
-## 📊 GitHub Activity
+## GitHub Stats
 
-<div align="center">
-<img src="https://streak-stats.demolab.com?user=BirMehto&theme=radical&hide_border=true" height="165" />
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=birmehto&theme=tokyo-night&hide_border=true" />
+</p>
 
-</div>
+---
+
+## Connect
+
+<p align="left">
+  <a href="mailto:birmehto@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+  <a href="https://linkedin.com/in/birmehto"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+</p>
+
+---
+
+> Simple code scales. Performance is a feature.
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=gradient&section=footer" />
+</p>
