@@ -39,7 +39,6 @@ Flutter dev. Building apps that work. Clean code, happy users.
 ---
 
 > Simple code scales. Performance is a feature.
-
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=gradient&section=footer" />
 </p>
