@@ -23,10 +23,8 @@ Building Flutter apps and open-source packages. Clean code, smooth UX.
 
 | | Project | What it does |
 |---|---|---|
-| ⭐ | [**DropX**](https://github.com/birmehto/DropX) | Customizable Flutter dropdown package |
-| | [**Readora**](https://github.com/birmehto/Readora) | Medium reader without paywalls |
-| | [**DexRay**](https://github.com/birmehto/DexRay) | Android APK security analysis |
-| | [**dart-ai**](https://github.com/birmehto/dart-ai) | AI-powered agentic CLI for Dart |
+| | [**Freedium**](https://github.com/birmehto/Freedium) | Medium reader without paywalls |
+| | [**DropX**](https://github.com/birmehto/DropX) | Customizable Flutter dropdown package |
 | | [**jsonic**](https://github.com/birmehto/jsonic) | Cross-platform JSON viewer (Rust + Flutter) |
 | | [**riverpod_timeline**](https://github.com/birmehto/riverpod_timeline) | Riverpod state debugging & time-travel |
 
