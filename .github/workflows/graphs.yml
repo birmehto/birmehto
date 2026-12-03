@@ -11,42 +11,20 @@ on:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Snake SVG
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-
-      - name: Generate Activity Graph SVG
-        uses: maurodesouza/github-readme-activity-graph-action@v1
-        with:
-          username: ${{ github.repository_owner }}
-          options: theme=tokyo-night&bg_color=16161e&color=a9b1d6&line=7aa2f7&point=bb9af7&area=true&area_color=7aa2f7&hide_border=true&radius=12
-          output_path: dist/activity-graph.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate 3D Contribution Graph
-        uses: yoshi389111/github-profile-3d-contrib@latest
+      - name: Generate tokyonight contributions SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 scripts/generate_contributions.py
 
-      - name: Collect SVGs
-        run: |
-          mkdir -p dist
-          cp profile-3d-contrib/profile-night-rainbow.svg dist/profile-3d-dark.svg
-          cp profile-3d-contrib/profile-green-animate.svg dist/profile-3d-light.svg
-
-      - name: Push graphs to output branch
+      - name: Push graph to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

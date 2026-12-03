@@ -39,9 +39,5 @@
 <br/>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-light.svg" />
-    <img alt="3D Contribution Skyline" src="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-dark.svg" width="100%" />
-  </picture>
+  <img alt="Contribution Activity" src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg" width="100%" />
 </div>
