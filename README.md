@@ -17,7 +17,7 @@
 
 <br/><br/>
 
-<img src="https://skillicons.dev/icons?i=dart,flutter,rust,kotlin,python,cpp,sqlite,docker,git,linux&perline=10" alt="Tech Stack" />
+<img src="./assets/stack.svg" width="100%" alt="Languages & Tools" />
 
 <br/><br/>
 
