@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="190" viewBox="0 0 854 190" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="854" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13141f"/>
+      <stop offset="50%" stop-color="#1a1b27"/>
+      <stop offset="100%" stop-color="#1f2335"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="854" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#7dcfff"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0.2" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0.85" cy="0.65" r="0.55">
+      <stop offset="0%" stop-color="#bb9af7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#bb9af7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#565f89" fill-opacity="0.28"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="852" height="188" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="852" height="188" rx="16" fill="url(#bgGrad)"/>
+    <rect x="1" y="1" width="852" height="188" fill="url(#dotGrid)"/>
+    <rect x="1" y="1" width="852" height="188" fill="url(#glowLeft)"/>
+    <rect x="1" y="1" width="852" height="188" fill="url(#glowRight)"/>
+
+    <!-- Animated accent top bar -->
+    <rect x="0" y="0" width="854" height="3" fill="url(#accentGrad)"/>
+
+    <!-- Subtle animated wave along bottom -->
+    <path fill="#7aa2f7" fill-opacity="0.08">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite" values="
+        M0,152 Q213,132 427,152 T854,148 L854,190 L0,190 Z;
+        M0,148 Q213,168 427,144 T854,154 L854,190 L0,190 Z;
+        M0,152 Q213,132 427,152 T854,148 L854,190 L0,190 Z"/>
+    </path>
+    <path fill="#bb9af7" fill-opacity="0.07">
+      <animate attributeName="d" dur="11s" repeatCount="indefinite" values="
+        M0,162 Q213,178 427,156 T854,162 L854,190 L0,190 Z;
+        M0,158 Q213,142 427,166 T854,154 L854,190 L0,190 Z;
+        M0,162 Q213,178 427,156 T854,162 L854,190 L0,190 Z"/>
+    </path>
+
+    <!-- Status Pill -->
+    <g transform="translate(274, 26)">
+      <rect x="0" y="0" width="306" height="24" rx="12" fill="#24283b" stroke="#414868" stroke-width="1"/>
+      <circle cx="16" cy="12" r="4" fill="#9ece6a">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="28" y="16" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#a9b1d6">Building open-source Flutter, Rust &amp; FOSS tools</text>
+    </g>
+
+    <!-- Main Name -->
+    <text x="427" y="102" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5" fill="#ffffff">Bir Mehto</text>
+
+    <!-- Subtitle -->
+    <text x="427" y="136" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', monospace" font-size="15" font-weight="500" fill="url(#accentGrad)">Flutter &amp; Dart Developer  •  Rust FFI  •  Android Security</text>
+  </g>
+
+  <rect x="1" y="1" width="852" height="188" rx="16" stroke="#292e42" stroke-width="1.5"/>
+</svg>

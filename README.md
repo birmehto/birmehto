@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:7aa2f7,100:bb9af7&height=170&section=header&text=Bir%20Mehto&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=Flutter%20%26%20Dart%20Developer%20%E2%80%A2%20Rust%20FFI%20%E2%80%A2%20Open%20Source&descAlignY=58&descSize=16&animation=fadeIn" width="100%" alt="Bir Mehto Header" />
+<img src="./assets/header.svg" width="100%" alt="Bir Mehto Header" />
+
+<br/>
 
 <a href="https://github.com/birmehto">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=7AA2F7&center=true&vCenter=true&width=640&lines=Flutter+%26+Dart+Developer+%E2%80%A2+India;Building+Offline-First+Apps%2C+Rust+FFI+%26+DevTools;Clean+Architecture+%E2%80%A2+Open+Source+%E2%80%A2+Reproducible+FOSS" alt="Typing SVG" />
@@ -13,21 +15,29 @@
 [![X](https://img.shields.io/badge/BirMehto-1a1b27?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/BirMehto)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:birmehto@gmail.com)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/birmehto)
+<img src="https://custom-icon-badges.demolab.com/github/stars/birmehto?color=7aa2f7&style=for-the-badge&labelColor=1a1b27&logo=star" alt="GitHub Stars" />
+<img src="https://custom-icon-badges.demolab.com/github/followers/birmehto?color=bb9af7&labelColor=1a1b27&style=for-the-badge&logo=people&label=Followers" alt="Followers" />
 <img src="https://komarev.com/ghpvc/?username=birmehto&style=for-the-badge&color=7aa2f7&label=VIEWS" alt="Profile Views" />
 
 </div>
 
 ---
 
-### About Me
-
-- 📱 **Mobile & Cross-Platform:** Building offline-first, privacy-respecting Flutter apps with clean architecture, Drift/SQLite, Riverpod, and native FFI (`Rust` / `C++` / `Kotlin`).
-- 📦 **Open-Source Packages & DevTools:** Authoring pub.dev packages & developer tools — from Riverpod time-travel debugging (`riverpod_timeline`) and keyboard-first UI widgets (`DropX`) to APK static security analysis (`DexRay`) and Genkit AI agents (`dart-ai`).
-- 🔍 **Currently focusing on:** Reproducible FOSS Android releases (F-Droid), Flutter + Rust bindings, and fast developer utilities.
+<!-- Bento Row 1: Terminal Profile + Live GitHub Stats -->
+<table width="100%">
+  <tr>
+    <td width="54%" align="center" valign="middle">
+      <img src="./assets/terminal.svg" width="100%" alt="birmehto terminal profile" />
+    </td>
+    <td width="46%" align="center" valign="middle">
+      <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=birmehto&theme=tokyonight" width="100%" alt="GitHub Stats" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-### Tech Stack & Tools
+### 🛠️ Tech Stack & Arsenal
 
 <div align="center">
 
@@ -35,7 +45,7 @@
 
 </div>
 
-| Domain | Tools & Technologies |
+| Domain | Stack & Tools |
 |---|---|
 | **Mobile & Native** | `Flutter`, `Dart`, `Kotlin`, `Android Studio`, `Gradle`, `C++`, `CMake`, `Rust` |
 | **Data, Backend & AI** | `SQLite` / `Drift`, `Python`, `TypeScript`, `Firebase`, `Supabase`, `Google Genkit` |
@@ -43,9 +53,9 @@
 
 ---
 
-### Featured Projects
+### 🚀 Featured Work
 
-#### Apps & Security / CLI Tools
+#### Apps, Security & AI CLI Tools
 
 | Project | Stack | What it does | Stars |
 |---|---|---|---|
@@ -56,7 +66,7 @@
 | [**kitmedia**](https://github.com/birmehto/kitmedia) | `Flutter` `Material 3` | Fast Android video player that discovers and organizes local media cleanly | [![Stars](https://img.shields.io/github/stars/birmehto/kitmedia?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/kitmedia/stargazers) |
 | [**orb**](https://github.com/birmehto/orb) | `Flutter` `C++` `Android` | Floating bubble overlay for instant clipboard search & copy | [![Stars](https://img.shields.io/github/stars/birmehto/orb?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/orb/stargazers) |
 
-#### Packages & Plugins
+#### Open-Source Packages & Plugins
 
 | Package | Registry | What it does |
 |---|---|---|
@@ -70,26 +80,28 @@
 
 ---
 
-### GitHub Analytics
+### 📊 Live GitHub Analytics
 
 <div align="center">
 
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=birmehto&theme=tokyonight" width="100%" alt="Profile Details" />
 
-<br/>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=birmehto&theme=tokyonight" width="48%" alt="GitHub Stats" />
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=birmehto&theme=tokyonight" width="48%" alt="Repos per Language" />
-
-<br/>
-
-<img src="https://streak-stats.demolab.com/?user=birmehto&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
-
 </div>
+
+<table width="100%">
+  <tr>
+    <td width="46%" align="center" valign="middle">
+      <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=birmehto&theme=tokyonight" width="100%" alt="Repos per Language" />
+    </td>
+    <td width="54%" align="center" valign="middle">
+      <img src="https://streak-stats.demolab.com/?user=birmehto&theme=tokyonight&hide_border=true" width="100%" alt="GitHub Streak" />
+    </td>
+  </tr>
+</table>
 
 ---
 
-### Contribution Activity
+### 🐍 Contribution Activity
 
 <div align="center">
   <picture>
@@ -97,6 +109,10 @@
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" />
     <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" />
   </picture>
+
+  <br/><br/>
+
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev Quote" />
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b27,50:7aa2f7,100:bb9af7&height=100&section=footer" width="100%" alt="Footer" />
+<img src="./assets/footer.svg" width="100%" alt="Footer Wave" />

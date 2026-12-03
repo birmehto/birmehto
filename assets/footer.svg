@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="86" viewBox="0 0 854 86" fill="none">
+  <defs>
+    <linearGradient id="footGrad" x1="0" y1="0" x2="854" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1b27"/>
+      <stop offset="50%" stop-color="#7aa2f7"/>
+      <stop offset="100%" stop-color="#bb9af7"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#footGrad)" fill-opacity="0.35">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite" values="
+      M0,32 Q213,4 427,32 T854,28 L854,86 L0,86 Z;
+      M0,26 Q213,54 427,24 T854,36 L854,86 L0,86 Z;
+      M0,32 Q213,4 427,32 T854,28 L854,86 L0,86 Z"/>
+  </path>
+  <path fill="url(#footGrad)" fill-opacity="0.7">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" values="
+      M0,48 Q213,70 427,44 T854,48 L854,86 L0,86 Z;
+      M0,54 Q213,30 427,54 T854,42 L854,86 L0,86 Z;
+      M0,48 Q213,70 427,44 T854,48 L854,86 L0,86 Z"/>
+  </path>
+</svg>
