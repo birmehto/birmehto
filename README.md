@@ -15,29 +15,32 @@
 [![X](https://img.shields.io/badge/BirMehto-1a1b27?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/BirMehto)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:birmehto@gmail.com)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/birmehto)
-<img src="https://custom-icon-badges.demolab.com/github/stars/birmehto?color=7aa2f7&style=for-the-badge&labelColor=1a1b27&logo=star" alt="GitHub Stars" />
-<img src="https://custom-icon-badges.demolab.com/github/followers/birmehto?color=bb9af7&labelColor=1a1b27&style=for-the-badge&logo=people&label=Followers" alt="Followers" />
 <img src="https://komarev.com/ghpvc/?username=birmehto&style=for-the-badge&color=7aa2f7&label=VIEWS" alt="Profile Views" />
 
 </div>
 
 ---
 
-<!-- Bento Row 1: Terminal Profile + Live GitHub Stats -->
+<!-- Bento Intro: Terminal Card + About Me -->
 <table width="100%">
   <tr>
-    <td width="54%" align="center" valign="middle">
+    <td width="52%" align="center" valign="middle">
       <img src="./assets/terminal.svg" width="100%" alt="birmehto terminal profile" />
     </td>
-    <td width="46%" align="center" valign="middle">
-      <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=birmehto&theme=tokyonight" width="100%" alt="GitHub Stats" />
+    <td width="48%" align="left" valign="middle">
+      <h3>⚡ About Me</h3>
+      <ul>
+        <li><b>Mobile &amp; Native:</b> Building offline-first Flutter apps with clean architecture, Drift/SQLite, Riverpod, and Rust/C++ FFI.</li>
+        <li><b>Open Source Packages:</b> Authoring <code>pub.dev</code> tooling for state debugging (<code>riverpod_timeline</code>) and UI widgets (<code>DropX</code>).</li>
+        <li><b>FOSS Craft:</b> Shipping reproducible Android builds and distraction-free utilities.</li>
+      </ul>
     </td>
   </tr>
 </table>
 
 ---
 
-### 🛠️ Tech Stack & Arsenal
+### 🛠️ Tech Stack & Tools
 
 <div align="center">
 
@@ -45,74 +48,45 @@
 
 </div>
 
-| Domain | Stack & Tools |
-|---|---|
-| **Mobile & Native** | `Flutter`, `Dart`, `Kotlin`, `Android Studio`, `Gradle`, `C++`, `CMake`, `Rust` |
-| **Data, Backend & AI** | `SQLite` / `Drift`, `Python`, `TypeScript`, `Firebase`, `Supabase`, `Google Genkit` |
-| **Infra & Workflow** | `Linux`, `Docker`, `GitHub Actions`, `Git`, `VS Code`, `Figma`, `Tailwind CSS` |
-
 ---
 
-### 🚀 Featured Work
+### 🚀 Featured Projects
 
-#### Apps, Security & AI CLI Tools
-
-| Project | Stack | What it does | Stars |
+| Project | Stack | What it does | Link |
 |---|---|---|---|
-| [**Freedium**](https://github.com/birmehto/Freedium) | `Flutter` `Drift` `Riverpod` | Offline-first Medium article reader with mirror fallback, themes & zero tracking | [![Stars](https://img.shields.io/github/stars/birmehto/Freedium?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/Freedium/stargazers) |
-| [**jsonic**](https://github.com/birmehto/jsonic) | `Flutter` `Rust` | Cross-platform JSON viewer with native Rust parser — tree, table, diff & schema validation | [![Stars](https://img.shields.io/github/stars/birmehto/jsonic?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/jsonic/stargazers) |
-| [**DexRay**](https://github.com/birmehto/DexRay) | `Python` `Android` `OWASP` | Static security analyzer for Android APKs (100+ secret patterns, 50+ MASVS checks) | [![Stars](https://img.shields.io/github/stars/birmehto/DexRay?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/DexRay/stargazers) |
-| [**dart-ai**](https://github.com/birmehto/dart-ai) | `Dart` `Genkit` `Gemini` | Agentic CLI with multi-step reasoning loop, local file ops & token tracking | [![Stars](https://img.shields.io/github/stars/birmehto/dart-ai?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/dart-ai/stargazers) |
-| [**kitmedia**](https://github.com/birmehto/kitmedia) | `Flutter` `Material 3` | Fast Android video player that discovers and organizes local media cleanly | [![Stars](https://img.shields.io/github/stars/birmehto/kitmedia?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/kitmedia/stargazers) |
-| [**orb**](https://github.com/birmehto/orb) | `Flutter` `C++` `Android` | Floating bubble overlay for instant clipboard search & copy | [![Stars](https://img.shields.io/github/stars/birmehto/orb?style=flat-square&color=7aa2f7&label=)](https://github.com/birmehto/orb/stargazers) |
-
-#### Open-Source Packages & Plugins
-
-| Package | Registry | What it does |
-|---|---|---|
-| [**riverpod_timeline**](https://github.com/birmehto/riverpod_timeline) | [![pub.dev](https://img.shields.io/pub/v/riverpod_timeline?style=flat-square&color=bb9af7)](https://pub.dev/packages/riverpod_timeline) | Riverpod state-inspection & time-travel debugging package |
-| [**DropX**](https://github.com/birmehto/DropX) | [![pub.dev](https://img.shields.io/pub/v/dropx?style=flat-square&color=bb9af7)](https://pub.dev/packages/dropx) | Customizable Flutter dropdown widget with full keyboard navigation |
-| [**yt_extractor**](https://github.com/birmehto/yt_extractor) | [![pub.dev](https://img.shields.io/pub/v/yt_extractor?style=flat-square&color=bb9af7)](https://pub.dev/packages/yt_extractor) | Flutter plugin wrapping NewPipe Extractor without requiring API keys |
+| [**Freedium**](https://github.com/birmehto/Freedium) | `Flutter · Drift · Riverpod` | Offline-first Medium reader with mirror fallback & zero tracking | [![Stars](https://img.shields.io/github/stars/birmehto/Freedium?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/Freedium/stargazers) |
+| [**jsonic**](https://github.com/birmehto/jsonic) | `Flutter · Rust` | Cross-platform JSON viewer with native Rust parser, diff & schema check | [![Stars](https://img.shields.io/github/stars/birmehto/jsonic?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/jsonic/stargazers) |
+| [**riverpod_timeline**](https://github.com/birmehto/riverpod_timeline) | `Dart · Riverpod` | Riverpod state-inspection & time-travel debugging package | [![pub.dev](https://img.shields.io/pub/v/riverpod_timeline?style=flat-square&color=bb9af7)](https://pub.dev/packages/riverpod_timeline) |
+| [**DropX**](https://github.com/birmehto/DropX) | `Flutter · Dart` | Customizable Flutter dropdown widget with keyboard navigation | [![pub.dev](https://img.shields.io/pub/v/dropx?style=flat-square&color=bb9af7)](https://pub.dev/packages/dropx) |
 
 <p align="right">
-  <a href="https://github.com/birmehto?tab=repositories">Explore all repositories →</a>
+  <a href="https://github.com/birmehto?tab=repositories">View all repositories →</a>
 </p>
 
 ---
 
-### 📊 Live GitHub Analytics
+### 📈 Contribution Graphs
 
 <div align="center">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=birmehto&theme=tokyonight" width="100%" alt="Profile Details" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-light.svg" />
+  <img alt="3D Contribution Graph" src="https://raw.githubusercontent.com/birmehto/birmehto/output/profile-3d-dark.svg" width="100%" />
+</picture>
 
-</div>
+<br/>
 
-<table width="100%">
-  <tr>
-    <td width="46%" align="center" valign="middle">
-      <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=birmehto&theme=tokyonight" width="100%" alt="Repos per Language" />
-    </td>
-    <td width="54%" align="center" valign="middle">
-      <img src="https://streak-stats.demolab.com/?user=birmehto&theme=tokyonight&hide_border=true" width="100%" alt="GitHub Streak" />
-    </td>
-  </tr>
-</table>
+<img src="https://raw.githubusercontent.com/birmehto/birmehto/output/activity-graph.svg" width="100%" alt="Commit Activity Graph" />
 
----
+<br/>
 
-### 🐍 Contribution Activity
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" />
+  <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" width="100%" />
+</picture>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" />
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/birmehto/birmehto/output/github-snake.svg" />
-  </picture>
-
-  <br/><br/>
-
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev Quote" />
 </div>
 
 <img src="./assets/footer.svg" width="100%" alt="Footer Wave" />
