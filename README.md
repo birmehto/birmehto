@@ -19,18 +19,15 @@
 
 <img src="https://skillicons.dev/icons?i=dart,flutter,rust,kotlin,python,cpp,sqlite,docker,git,linux&perline=10" alt="Tech Stack" />
 
-</div>
+<br/><br/>
 
+<a href="https://github.com/birmehto/Freedium"><img src="./assets/card-freedium.svg" width="49%" alt="Freedium" /></a>
+<a href="https://github.com/birmehto/jsonic"><img src="./assets/card-jsonic.svg" width="49%" alt="jsonic" /></a>
 <br/>
+<a href="https://github.com/birmehto/riverpod_timeline"><img src="./assets/card-riverpod.svg" width="49%" alt="riverpod_timeline" /></a>
+<a href="https://github.com/birmehto/DropX"><img src="./assets/card-dropx.svg" width="49%" alt="DropX" /></a>
 
-### Featured
-
-| Project | Stack | What it does | Link |
-|---|---|---|---|
-| [**Freedium**](https://github.com/birmehto/Freedium) | `Flutter · Drift · Riverpod` | Offline-first Medium reader with mirror fallback & zero tracking | [![Stars](https://img.shields.io/github/stars/birmehto/Freedium?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/Freedium/stargazers) |
-| [**jsonic**](https://github.com/birmehto/jsonic) | `Flutter · Rust` | Cross-platform JSON viewer with native Rust parser & diff | [![Stars](https://img.shields.io/github/stars/birmehto/jsonic?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/jsonic/stargazers) |
-| [**riverpod_timeline**](https://github.com/birmehto/riverpod_timeline) | `Dart · Riverpod` | State-inspection & time-travel debugger for Riverpod | [![pub.dev](https://img.shields.io/pub/v/riverpod_timeline?style=flat-square&color=bb9af7)](https://pub.dev/packages/riverpod_timeline) |
-| [**DropX**](https://github.com/birmehto/DropX) | `Flutter · Dart` | Customizable dropdown package with keyboard navigation | [![pub.dev](https://img.shields.io/pub/v/dropx?style=flat-square&color=bb9af7)](https://pub.dev/packages/dropx) |
+</div>
 
 <p align="right">
   <a href="https://github.com/birmehto?tab=repositories">All repositories →</a>
