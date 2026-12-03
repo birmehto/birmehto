@@ -8,32 +8,24 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1b27?style=flat-square&logo=linkedin&logoColor=7aa2f7)](https://linkedin.com/in/birmehto)
 [![X](https://img.shields.io/badge/@BirMehto-1a1b27?style=flat-square&logo=x&logoColor=7aa2f7)](https://twitter.com/BirMehto)
 [![Email](https://img.shields.io/badge/Email-1a1b27?style=flat-square&logo=gmail&logoColor=7aa2f7)](mailto:birmehto@gmail.com)
-[![Sponsor](https://img.shields.io/badge/Coffee-1a1b27?style=flat-square&logo=buy-me-a-coffee&logoColor=e0af68)](https://buymeacoffee.com/birmehto)
+[![Coffee](https://img.shields.io/badge/Coffee-1a1b27?style=flat-square&logo=buy-me-a-coffee&logoColor=e0af68)](https://buymeacoffee.com/birmehto)
 <img src="https://komarev.com/ghpvc/?username=birmehto&style=flat-square&color=7aa2f7&label=Views" alt="Views" />
+
+<br/><br/>
+
+<img src="./assets/bento.svg" width="100%" alt="birmehto terminal and bio" />
+
+<br/><br/>
+
+<img src="https://skillicons.dev/icons?i=dart,flutter,rust,kotlin,python,cpp,sqlite,docker,git,linux&perline=10" alt="Tech Stack" />
 
 </div>
 
 <br/>
 
-<table width="100%">
-  <tr>
-    <td width="52%" align="center" valign="middle">
-      <img src="./assets/terminal.svg" width="100%" alt="birmehto terminal" />
-    </td>
-    <td width="48%" align="left" valign="middle">
-      <p><b>Flutter &amp; Dart developer</b> from India building offline-first apps, native Rust/C++ bindings, and open-source developer tools.</p>
-      <p>Focused on clean architecture, smooth UX, and reproducible FOSS releases.</p>
-      <br/>
-      <img src="https://skillicons.dev/icons?i=dart,flutter,rust,kotlin,python,cpp,sqlite,docker,git,linux&perline=5" alt="Core Stack" />
-    </td>
-  </tr>
-</table>
-
-<br/>
-
 ### Featured
 
-| Project | Stack | What it does | |
+| Project | Stack | What it does | Link |
 |---|---|---|---|
 | [**Freedium**](https://github.com/birmehto/Freedium) | `Flutter · Drift · Riverpod` | Offline-first Medium reader with mirror fallback & zero tracking | [![Stars](https://img.shields.io/github/stars/birmehto/Freedium?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/Freedium/stargazers) |
 | [**jsonic**](https://github.com/birmehto/jsonic) | `Flutter · Rust` | Cross-platform JSON viewer with native Rust parser & diff | [![Stars](https://img.shields.io/github/stars/birmehto/jsonic?style=flat-square&color=7aa2f7&label=%E2%98%85)](https://github.com/birmehto/jsonic/stargazers) |
