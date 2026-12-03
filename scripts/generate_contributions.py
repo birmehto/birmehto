@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Generate a tokyonight-themed contribution heatmap & momentum SVG."""
+"""Generate dynamic tokyonight SVGs (contributions + featured cards) for output branch."""
 
+import html
 import json
 import os
 import urllib.request
 import xml.etree.ElementTree as ET
 
 
-def fetch_calendar(username: str, token: str) -> dict:
+def fetch_github(username: str, token: str) -> dict:
     query = """
     query($login: String!) {
       user(login: $login) {
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-          nodes { stargazerCount forkCount }
+          nodes { name stargazerCount forkCount }
         }
         contributionsCollection {
           contributionCalendar {
@@ -42,6 +43,19 @@ def fetch_calendar(username: str, token: str) -> dict:
     return payload["data"]["user"]
 
 
+def fetch_pub_version(package: str, fallback: str) -> str:
+    try:
+        req = urllib.request.Request(
+            f"https://pub.dev/api/packages/{package}",
+            headers={"User-Agent": "birmehto-profile-graphs"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["latest"]["version"]
+    except Exception:
+        return fallback
+
+
 def cell_color(count: int) -> str:
     if count == 0:
         return "#1e2030"
@@ -66,7 +80,7 @@ def smooth_path(points: list[tuple[float, float]]) -> str:
     return d
 
 
-def build_svg(user: dict) -> str:
+def build_contributions_svg(user: dict) -> str:
     cal = user["contributionsCollection"]["contributionCalendar"]
     total_contribs = cal["totalContributions"]
     stars = sum(r["stargazerCount"] for r in user["repositories"]["nodes"])
@@ -142,13 +156,94 @@ def build_svg(user: dict) -> str:
     return svg
 
 
+def build_card_svg(name: str, badge: str, accent: str, line1: str, line2: str, tags: list[str]) -> str:
+    tag_els = []
+    tx = 18.0
+    for t in tags:
+        w = len(t) * 7.2 + 18
+        tag_els.append(
+            f'<rect x="{tx:.0f}" y="92" width="{w:.0f}" height="20" rx="6" fill="#24283b" stroke="#292e42" stroke-width="1"/>'
+            f'<text x="{tx + w / 2:.1f}" y="105.5" text-anchor="middle" font-family="\'Fira Code\', monospace" font-size="10.5" fill="#a9b1d6">{html.escape(t)}</text>'
+        )
+        tx += w + 7
+
+    bw = len(badge) * 7.2 + 18
+    bx = 402 - bw
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" fill="none">
+  <defs>
+    <clipPath id="clip">
+      <rect x="1" y="1" width="418" height="126" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="1" y="1" width="418" height="126" rx="12" fill="#16161e"/>
+    <rect x="1" y="1" width="418" height="2.5" fill="{accent}" fill-opacity="0.85"/>
+    <circle cx="23" cy="26" r="4" fill="{accent}"/>
+    <text x="35" y="30" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">{html.escape(name)}</text>
+    <rect x="{bx:.0f}" y="15" width="{bw:.0f}" height="21" rx="10.5" fill="#24283b" stroke="#414868" stroke-width="1"/>
+    <text x="{bx + bw / 2:.1f}" y="29" text-anchor="middle" font-family="'Fira Code', monospace" font-size="10.5" font-weight="600" fill="{accent}">{html.escape(badge)}</text>
+    <text x="18" y="56" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" fill="#a9b1d6">
+      <tspan x="18" dy="0">{html.escape(line1)}</tspan>
+      <tspan x="18" dy="18">{html.escape(line2)}</tspan>
+    </text>
+    {"".join(tag_els)}
+    <text x="402" y="106" text-anchor="end" font-family="'Fira Code', monospace" font-size="12" fill="#565f89">↗</text>
+  </g>
+  <rect x="1" y="1" width="418" height="126" rx="12" stroke="#292e42" stroke-width="1.5"/>
+</svg>
+"""
+    ET.fromstring(svg)
+    return svg
+
+
 def main() -> None:
     username = os.environ["GITHUB_REPOSITORY_OWNER"]
     token = os.environ["GITHUB_TOKEN"]
     os.makedirs("dist", exist_ok=True)
-    svg = build_svg(fetch_calendar(username, token))
-    with open("dist/contributions.svg", "w", encoding="utf-8") as fh:
-        fh.write(svg)
+
+    user = fetch_github(username, token)
+    stars_by_repo = {r["name"]: r["stargazerCount"] for r in user["repositories"]["nodes"]}
+
+    outputs = {
+        "contributions.svg": build_contributions_svg(user),
+        "card-freedium.svg": build_card_svg(
+            "Freedium",
+            f"★ {stars_by_repo.get('Freedium', 0)}",
+            "#7aa2f7",
+            "Offline-first Medium reader with mirror",
+            "fallback, themes & zero tracking.",
+            ["Flutter", "Drift", "Riverpod"],
+        ),
+        "card-jsonic.svg": build_card_svg(
+            "jsonic",
+            f"★ {stars_by_repo.get('jsonic', 0)}",
+            "#7dcfff",
+            "Cross-platform JSON viewer powered by",
+            "a native Rust parser, diff & schema check.",
+            ["Flutter", "Rust"],
+        ),
+        "card-riverpod.svg": build_card_svg(
+            "riverpod_timeline",
+            f"pub v{fetch_pub_version('riverpod_timeline', '1.1.2')}",
+            "#bb9af7",
+            "State-inspection & time-travel",
+            "debugging package for Riverpod.",
+            ["Dart", "Riverpod"],
+        ),
+        "card-dropx.svg": build_card_svg(
+            "DropX",
+            f"pub v{fetch_pub_version('dropx', '0.0.2')}",
+            "#9ece6a",
+            "Customizable Flutter dropdown widget",
+            "with full keyboard navigation.",
+            ["Flutter", "Dart"],
+        ),
+    }
+
+    for filename, content in outputs.items():
+        with open(os.path.join("dist", filename), "w", encoding="utf-8") as fh:
+            fh.write(content)
 
 
 if __name__ == "__main__":

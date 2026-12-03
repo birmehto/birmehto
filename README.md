@@ -21,11 +21,11 @@
 
 <br/><br/>
 
-<a href="https://github.com/birmehto/Freedium"><img src="./assets/card-freedium.svg" width="49%" alt="Freedium" /></a>
-<a href="https://github.com/birmehto/jsonic"><img src="./assets/card-jsonic.svg" width="49%" alt="jsonic" /></a>
+<a href="https://github.com/birmehto/Freedium"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-freedium.svg" width="49%" alt="Freedium" /></a>
+<a href="https://github.com/birmehto/jsonic"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-jsonic.svg" width="49%" alt="jsonic" /></a>
 <br/>
-<a href="https://github.com/birmehto/riverpod_timeline"><img src="./assets/card-riverpod.svg" width="49%" alt="riverpod_timeline" /></a>
-<a href="https://github.com/birmehto/DropX"><img src="./assets/card-dropx.svg" width="49%" alt="DropX" /></a>
+<a href="https://github.com/birmehto/riverpod_timeline"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-riverpod.svg" width="49%" alt="riverpod_timeline" /></a>
+<a href="https://github.com/birmehto/DropX"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dropx.svg" width="49%" alt="DropX" /></a>
 
 </div>
 
