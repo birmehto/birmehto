@@ -2,7 +2,7 @@
 
 <img src="./assets/header.svg" width="100%" alt="Bir Mehto" />
 
-<br/><br/>
+<br/>
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-1a1b27?style=flat-square&logo=vercel&logoColor=7aa2f7)](https://birmehto.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1b27?style=flat-square&logo=linkedin&logoColor=7aa2f7)](https://linkedin.com/in/birmehto)
@@ -11,15 +11,15 @@
 [![Coffee](https://img.shields.io/badge/Coffee-1a1b27?style=flat-square&logo=buy-me-a-coffee&logoColor=e0af68)](https://buymeacoffee.com/birmehto)
 <img src="https://komarev.com/ghpvc/?username=birmehto&style=flat-square&color=7aa2f7&label=Views" alt="Views" />
 
-<br/><br/>
+<br/>
 
 <img src="./assets/bento.svg" width="100%" alt="birmehto terminal and bio" />
 
-<br/><br/>
+<br/>
 
 <img src="./assets/stack.svg" width="100%" alt="Languages & Tools" />
 
-<br/><br/>
+<br/>
 
 <a href="https://github.com/birmehto/Freedium"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-freedium.svg" width="49%" alt="Freedium" /></a>
 <a href="https://github.com/birmehto/jsonic"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-jsonic.svg" width="49%" alt="jsonic" /></a>
@@ -32,8 +32,6 @@
 <p align="right">
   <a href="https://github.com/birmehto?tab=repositories">All repositories →</a>
 </p>
-
-<br/>
 
 <div align="center">
   <img alt="Contribution Activity" src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg" width="100%" />
