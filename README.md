@@ -9,7 +9,7 @@
 <img src="https://komarev.com/ghpvc/?username=birmehto&style=for-the-badge&color=ff4500&label=VIEWS" height="28" alt="Profile Views" />
 </p>
 <img src="./assets/manifest.svg" width="100%" alt="Ethos, Runtime & Focus" />
-<img src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg?v=4" width="100%" alt="Contribution Activity Waveform" />
+<img src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg?v=5" width="100%" alt="Contribution Activity Waveform" />
 <a href="https://github.com/birmehto/Freedium"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-freedium.svg?v=2" width="100%" alt="01 Freedium" /></a>
 <a href="https://github.com/birmehto/jsonic"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-jsonic.svg?v=2" width="100%" alt="02 jsonic" /></a>
 <a href="https://github.com/birmehto/DexRay"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dexray.svg?v=2" width="100%" alt="03 DexRay" /></a>
