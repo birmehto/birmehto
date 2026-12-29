@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Generate VOID // SIGNAL dynamic SVGs: 3D isometric contribution skyline + brutalist project ledger."""
+"""Generate VOID // SIGNAL dynamic SVGs: precision contribution waveform + brutalist project ledger."""
 
 from datetime import datetime
 import html
 import json
-import math
 import os
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -91,74 +90,8 @@ def fmt_int(n: int) -> str:
     return f"{n:,}"
 
 
-def tower_colors(count: int) -> tuple[str, str, str, str]:
-    """Return (top, left_lit, right_shadow, stroke) for 3D monolith."""
-    if count == 0:
-        return "#0c0c10", "#09090c", "#060608", "#1a1a21"
-    if count <= 2:
-        return "#32323c", "#1e1e25", "#121217", "#3f3f4a"
-    if count <= 5:
-        return "#a1a1aa", "#52525b", "#27272e", "#d4d4d8"
-    if count <= 9:
-        return "#ff571a", "#b83000", "#611700", "#ff8a52"
-    return "#fff0e6", "#ff4500", "#8c2200", "#ff9b6a"
-
-
-def iso_prism(bx: float, by: float, h: float, ux: float, uy: float, vx: float, vy: float, count: int, wi: int = 0) -> str:
-    """Build a single 3D isometric extruded prism centered at ground (bx, by).
-
-    Active glowing monoliths (count >= 6) breathe subtly in a staggered wave across weeks.
-    """
-    su, sv = 0.42, 0.42
-    top_col, left_col, right_col, stroke_col = tower_colors(count)
-
-    # Ground corners: p0 back-left, p1 back-right, p2 front-right, p3 front-left
-    b0 = (bx - ux * su - vx * sv, by - uy * su - vy * sv)
-    b1 = (bx + ux * su - vx * sv, by + uy * su - vy * sv)
-    b2 = (bx + ux * su + vx * sv, by + uy * su + vy * sv)
-    b3 = (bx - ux * su + vx * sv, by - uy * su + vy * sv)
-
-    if h <= 0.5:
-        pts = f"{b0[0]:.1f},{b0[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f} {b3[0]:.1f},{b3[1]:.1f}"
-        return f'<polygon points="{pts}" fill="{top_col}" stroke="{stroke_col}" stroke-width="0.45"/>'
-
-    def _faces(height: float) -> tuple[str, str, str]:
-        t0 = (b0[0], b0[1] - height)
-        t1 = (b1[0], b1[1] - height)
-        t2 = (b2[0], b2[1] - height)
-        t3 = (b3[0], b3[1] - height)
-        fl = f"{t3[0]:.1f},{t3[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {b2[0]:.1f},{b2[1]:.1f} {b3[0]:.1f},{b3[1]:.1f}"
-        fr = f"{t2[0]:.1f},{t2[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f}"
-        ft = f"{t0[0]:.1f},{t0[1]:.1f} {t1[0]:.1f},{t1[1]:.1f} {t2[0]:.1f},{t2[1]:.1f} {t3[0]:.1f},{t3[1]:.1f}"
-        return fl, fr, ft
-
-    fl0, fr0, ft0 = _faces(h)
-    if count >= 6:
-        # Staggered vertical breathing pulse (frame 0 stays at full natural height)
-        fl1, fr1, ft1 = _faces(h * 1.18)
-        phase = (wi * 0.14) % 4.6
-        dur = "4.6s"
-        bstr = f"-{phase:.2f}s"
-        return (
-            f'<polygon points="{fl0}" fill="{left_col}">'
-            f'<animate attributeName="points" dur="{dur}" begin="{bstr}" repeatCount="indefinite" values="{fl0};{fl1};{fl0}"/>'
-            f'</polygon>'
-            f'<polygon points="{fr0}" fill="{right_col}">'
-            f'<animate attributeName="points" dur="{dur}" begin="{bstr}" repeatCount="indefinite" values="{fr0};{fr1};{fr0}"/>'
-            f'</polygon>'
-            f'<polygon points="{ft0}" fill="{top_col}" stroke="{stroke_col}" stroke-width="0.45" stroke-linejoin="round">'
-            f'<animate attributeName="points" dur="{dur}" begin="{bstr}" repeatCount="indefinite" values="{ft0};{ft1};{ft0}"/>'
-            f'</polygon>'
-        )
-
-    return (
-        f'<polygon points="{fl0}" fill="{left_col}"/>'
-        f'<polygon points="{fr0}" fill="{right_col}"/>'
-        f'<polygon points="{ft0}" fill="{top_col}" stroke="{stroke_col}" stroke-width="0.45" stroke-linejoin="round"/>'
-    )
-
-
-def smooth_path(points: list[tuple[float, float]]) -> str:
+def smooth_path(points: list[tuple[float, float]], y_min: float = 0.0, y_max: float = 9999.0) -> str:
+    """Build smooth cubic path clamped vertically so curves never dip below the baseline."""
     if not points:
         return ""
     d = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
@@ -166,7 +99,9 @@ def smooth_path(points: list[tuple[float, float]]) -> str:
         x0, y0 = points[i - 1]
         x1, y1 = points[i]
         cx = (x0 + x1) / 2
-        d += f" C{cx:.1f},{y0:.1f} {cx:.1f},{y1:.1f} {x1:.1f},{y1:.1f}"
+        cy0 = max(y_min, min(y_max, y0))
+        cy1 = max(y_min, min(y_max, y1))
+        d += f" C{cx:.1f},{cy0:.1f} {cx:.1f},{cy1:.1f} {x1:.1f},{cy1:.1f}"
     return d
 
 
@@ -175,223 +110,136 @@ def build_contributions_svg(user: dict) -> str:
     total_contribs = int(cal["totalContributions"])
     repos = user["repositories"]["nodes"]
     stars = sum(int(r["stargazerCount"]) for r in repos)
-    forks = sum(int(r["forkCount"]) for r in repos)
     weeks = cal["weeks"][-52:]
 
     all_days = [d for w in weeks for d in w.get("contributionDays", [])]
-    longest_streak, current_streak = compute_streaks(all_days)
-    active_days = sum(1 for d in all_days if d.get("contributionCount", 0) > 0)
-    total_days = max(len(all_days), 1)
-    max_day = max((int(d.get("contributionCount", 0)) for d in all_days), default=0)
-    max_day_safe = max(max_day, 1)
-
+    longest_streak, _ = compute_streaks(all_days)
     week_totals = [sum(int(d["contributionCount"]) for d in w["contributionDays"]) for w in weeks]
-    max_w = max(week_totals) if week_totals and max(week_totals) > 0 else 1
+    if not week_totals:
+        week_totals = [0]
+    max_w = max(week_totals) if max(week_totals) > 0 else 1
 
-    # Panoramic 3D isometric basis:
-    # Painter's order proven mathematically: wi ascending (0..51), di ascending (0..6)
-    ux, uy = 12.1, -1.60
-    vx, vy = -20.5, 9.8
-    ox, oy = 186.0, 288.0
+    # Generous panoramic waveform stage
+    x0, x1 = 32.0, 868.0
+    plot_w = x1 - x0
+    y_top, y_bot = 132.0, 244.0
+    plot_h = y_bot - y_top
+    n = len(week_totals)
 
-    # Faint ground foundation frame beneath the city
-    g_w = max(len(weeks) - 1, 0)
-    c00 = (ox - ux * 0.65 - vx * 0.65, oy - uy * 0.65 - vy * 0.65)
-    c10 = (ox + (g_w + 0.65) * ux - vx * 0.65, oy + (g_w + 0.65) * uy - vy * 0.65)
-    c11 = (ox + (g_w + 0.65) * ux + 6.65 * vx, oy + (g_w + 0.65) * uy + 6.65 * vy)
-    c01 = (ox - ux * 0.65 + 6.65 * vx, oy - uy * 0.65 + 6.65 * vy)
-    plinth = (
-        f'<polygon points="{c00[0]:.1f},{c00[1]:.1f} {c10[0]:.1f},{c10[1]:.1f} '
-        f'{c11[0]:.1f},{c11[1]:.1f} {c01[0]:.1f},{c01[1]:.1f}" '
-        f'fill="#060608" stroke="#1f1f26" stroke-width="0.9"/>'
-    )
-    # Subtle extruded slab lip under the whole city base
-    slab_d = 9.0
-    plinth_left = (
-        f'<polygon points="{c01[0]:.1f},{c01[1]:.1f} {c11[0]:.1f},{c11[1]:.1f} '
-        f'{c11[0]:.1f},{c11[1] + slab_d:.1f} {c01[0]:.1f},{c01[1] + slab_d:.1f}" '
-        f'fill="#09090d" stroke="#18181f" stroke-width="0.7"/>'
-    )
-    plinth_right = (
-        f'<polygon points="{c11[0]:.1f},{c11[1]:.1f} {c10[0]:.1f},{c10[1]:.1f} '
-        f'{c10[0]:.1f},{c10[1] + slab_d:.1f} {c11[0]:.1f},{c11[1] + slab_d:.1f}" '
-        f'fill="#050507" stroke="#14141a" stroke-width="0.7"/>'
-    )
+    pts = [
+        (x0 + (i / max(n - 1, 1)) * plot_w, y_bot - (val / max_w) * plot_h)
+        for i, val in enumerate(week_totals)
+    ]
+    line_d = smooth_path(pts, y_top, y_bot)
+    area_d = f"{line_d} L{pts[-1][0]:.1f},{y_bot:.1f} L{pts[0][0]:.1f},{y_bot:.1f} Z"
 
-    prisms = []
-    peak_coords = []
-    month_ticks = []
+    # Peak marker + clamped callout
+    pk_i = max(range(n), key=lambda i: week_totals[i])
+    pk_x, pk_y = pts[pk_i]
+    pk_val = week_totals[pk_i]
+    label_x = max(x0 + 48.0, min(pk_x, x1 - 48.0))
+    label_y = max(108.0, pk_y - 16.0)
+
+    # Sparse quarterly-ish month labels along baseline (zero crowding)
+    month_labels = []
     last_month = ""
-    last_mx = -999.0
-
+    last_lx = -999.0
     for wi, w in enumerate(weeks):
         days = w.get("contributionDays", [])
-        if days:
-            m = month_short(days[0].get("date", ""))
-            # Place month label cleanly along front edge with generous left margin
-            mx = ox + wi * ux + 6.95 * vx
-            my = oy + wi * uy + 6.95 * vy + 18.0
-            if m and m != last_month and (mx - last_mx) >= 56 and mx >= 40:
-                month_ticks.append(
-                    f'<text x="{mx:.1f}" y="{my:.1f}" font-family="ui-monospace, \'SFMono-Regular\', \'JetBrains Mono\', \'Fira Code\', Menlo, monospace" font-size="8" font-weight="600" letter-spacing="0.8" fill="#52525b">{m}</text>'
-                )
-                last_mx = mx
-            last_month = m
+        if not days:
+            continue
+        m = month_short(days[0].get("date", ""))
+        lx = x0 + (wi / max(n - 1, 1)) * plot_w
+        if m and m != last_month and (lx - last_lx) >= 120 and lx <= x1 - 24:
+            month_labels.append(
+                f'<text x="{lx:.1f}" y="{y_bot + 20:.1f}" font-family="ui-monospace, \'SFMono-Regular\', \'JetBrains Mono\', \'Fira Code\', Menlo, monospace" font-size="8.2" font-weight="600" letter-spacing="1.0" fill="#52525b">{m}</text>'
+            )
+            last_lx = lx
+        last_month = m
 
-        for di, d in enumerate(days):
-            cnt = int(d.get("contributionCount", 0))
-            bx = ox + wi * ux + di * vx
-            by = oy + wi * uy + di * vy
-            if cnt <= 0:
-                h = 0.0
-            else:
-                # Non-linear architectural scaling so both moderate & peak weeks look dramatic
-                h = 6.0 + (cnt / max_day_safe) ** 0.72 * 82.0
-            prisms.append(iso_prism(bx, by, h, ux, uy, vx, vy, cnt, wi))
-            if cnt == max_day and max_day > 0:
-                peak_coords.append((bx, by - h, cnt))
-
-    # Glowing dual-ring sonar beacon needle above highest day spire(s)
-    beacons = []
-    for px, py, pcnt in peak_coords[:2]:
-        beacons.append(
-            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{px:.1f}" y2="{py - 28:.1f}" stroke="#ff4500" stroke-width="0.9" stroke-opacity="0.8"/>'
-            f'<circle cx="{px:.1f}" cy="{py - 28:.1f}" r="5.5" fill="none" stroke="#ff4500" stroke-width="1" stroke-opacity="0.55">'
-            f'<animate attributeName="r" values="2.5;14" dur="2.4s" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/>'
-            f'</circle>'
-            f'<circle cx="{px:.1f}" cy="{py - 28:.1f}" r="5.5" fill="none" stroke="#ff8a4c" stroke-width="0.8" stroke-opacity="0.45">'
-            f'<animate attributeName="r" values="2.5;14" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>'
-            f'<animate attributeName="stroke-opacity" values="0.6;0" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>'
-            f'</circle>'
-            f'<circle cx="{px:.1f}" cy="{py - 28:.1f}" r="2.3" fill="#fff0e6"/>'
-        )
-    if peak_coords:
-        lx, ly, lcnt = peak_coords[0]
-        tag_x = max(72.0, min(lx, 800.0))
-        tag_y = max(124.0, ly - 35.0)
-        beacons.append(
-            f'<text x="{tag_x:.1f}" y="{tag_y:.1f}" text-anchor="middle" font-family="ui-monospace, \'SFMono-Regular\', \'JetBrains Mono\', \'Fira Code\', Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#ff8a4c">PEAK · {lcnt}</text>'
-        )
-
-    # Diagonal isometric LiDAR scan blade sweeping smoothly from week 0 to week 51
-    dx_span = g_w * ux
-    dy_span = g_w * uy
-    sb_pts = (
-        f"{c00[0]:.1f},{c00[1]:.1f} "
-        f"{c00[0] + ux * 1.4:.1f},{c00[1] + uy * 1.4:.1f} "
-        f"{c01[0] + ux * 1.4:.1f},{c01[1] + uy * 1.4:.1f} "
-        f"{c01[0]:.1f},{c01[1]:.1f}"
-    )
-    lidar_sweep = (
-        f'<g opacity="0">'
-        f'<polygon points="{sb_pts}" fill="#ff4500" fill-opacity="0.16"/>'
-        f'<line x1="{c00[0] + ux * 1.4:.1f}" y1="{c00[1] + uy * 1.4:.1f}" '
-        f'x2="{c01[0] + ux * 1.4:.1f}" y2="{c01[1] + uy * 1.4:.1f}" '
-        f'stroke="#fff0e6" stroke-opacity="0.7" stroke-width="1"/>'
-        f'<animateTransform attributeName="transform" type="translate" '
-        f'from="0 0" to="{dx_span:.1f} {dy_span:.1f}" dur="6.8s" repeatCount="indefinite"/>'
-        f'<animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="6.8s" repeatCount="indefinite"/>'
-        f'</g>'
-    )
-
-    # Mini 3D elevation legend at bottom-right of skyline stage
-    leg_parts = [
-        '<text x="726" y="366" font-family="ui-monospace, \'SFMono-Regular\', \'JetBrains Mono\', \'Fira Code\', Menlo, monospace" font-size="7.5" letter-spacing="0.8" fill="#52525b">0</text>',
-        iso_prism(744, 363, 0, 10, -1.5, -10, 4.5, 0),
-        iso_prism(764, 363, 8, 10, -1.5, -10, 4.5, 2),
-        iso_prism(784, 363, 16, 10, -1.5, -10, 4.5, 4),
-        iso_prism(804, 363, 25, 10, -1.5, -10, 4.5, 8),
-        iso_prism(824, 363, 35, 10, -1.5, -10, 4.5, 12),
-        '<text x="841" y="366" font-family="ui-monospace, \'SFMono-Regular\', \'JetBrains Mono\', \'Fira Code\', Menlo, monospace" font-size="7.5" letter-spacing="0.8" fill="#ff8a4c">10+</text>',
+    # Quiet subtle tick dots along the baseline every 4 weeks
+    ticks = [
+        f'<line x1="{x0 + (i / max(n - 1, 1)) * plot_w:.1f}" y1="{y_bot:.1f}" x2="{x0 + (i / max(n - 1, 1)) * plot_w:.1f}" y2="{y_bot + 4:.1f}" stroke="#26262e" stroke-width="1"/>'
+        for i in range(0, n, 4)
     ]
 
-    # Bottom seismic weekly momentum strip (zero overlap with labels above)
-    n = len(week_totals) or 1
-    sp_pts = [
-        (28.0 + (i / max(n - 1, 1)) * 844.0, 429.0 - (v / max_w) * 20.0)
-        for i, v in enumerate(week_totals or [0])
-    ]
-    sp_line = smooth_path(sp_pts)
-    sp_area = f"{sp_line} L872.0,429.0 L28.0,429.0 Z"
-    pk_i = max(range(len(week_totals)), key=lambda i: week_totals[i]) if week_totals else 0
-    pk_w_val = week_totals[pk_i] if week_totals else 0
-    pk_wx, pk_wy = sp_pts[pk_i]
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="456" viewBox="0 0 900 456" fill="none">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="288" viewBox="0 0 900 288" fill="none">
   <defs>
-    <radialGradient id="cityGlow" cx="560" cy="248" r="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.14"/>
-      <stop offset="55%" stop-color="#ff4500" stop-opacity="0.03"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="spArea" x1="0" y1="408" x2="0" y2="429" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.32"/>
+    <linearGradient id="waveStroke" x1="32" y1="0" x2="868" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8c2600"/>
+      <stop offset="45%" stop-color="#ff4500"/>
+      <stop offset="100%" stop-color="#ff8a4c"/>
+    </linearGradient>
+    <linearGradient id="waveArea" x1="0" y1="{y_top:.0f}" x2="0" y2="{y_bot:.0f}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#ff4500" stop-opacity="0.08"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="skyClip">
-      <rect x="0" y="0" width="900" height="456"/>
+    <radialGradient id="pkAmbient" cx="{pk_x:.1f}" cy="{pk_y:.1f}" r="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="waveClip">
+      <rect x="0" y="0" width="900" height="288"/>
     </clipPath>
+    <filter id="waveGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
-  <g clip-path="url(#skyClip)">
-    <rect x="0" y="0" width="900" height="456" fill="#000000"/>
-    <rect x="0" y="0" width="900" height="456" fill="url(#cityGlow)"/>
+  <g clip-path="url(#waveClip)">
+    <rect x="0" y="0" width="900" height="288" fill="#000000"/>
+    <rect x="0" y="0" width="900" height="288" fill="url(#pkAmbient)"/>
 
-    <!-- Razor Hairlines -->
     <line x1="0" y1="0.5" x2="900" y2="0.5" stroke="#26262e" stroke-width="1"/>
-    <line x1="0" y1="36" x2="900" y2="36" stroke="#18181f" stroke-width="1"/>
-    <line x1="0" y1="382" x2="900" y2="382" stroke="#18181f" stroke-width="1"/>
-    <line x1="0" y1="455.5" x2="900" y2="455.5" stroke="#26262e" stroke-width="1"/>
+    <line x1="0" y1="287.5" x2="900" y2="287.5" stroke="#26262e" stroke-width="1"/>
 
-    <!-- Top Strip -->
-    <text x="28" y="22.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="9" font-weight="700" letter-spacing="1.5" fill="#f4f4f5">CONTRIBUTION SKYLINE</text>
-    <text x="192" y="22.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.6" letter-spacing="1.1" fill="#52525b">52W × 7D  ·  ISOMETRIC 3D</text>
-    <rect x="786" y="16" width="5.5" height="5.5" fill="#ff4500">
-      <animate attributeName="opacity" values="1;0.25;1" dur="2.1s" repeatCount="indefinite"/>
+    <!-- Minimal Top KPIs -->
+    <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="38" font-weight="900" letter-spacing="-1.6">
+      <text x="32" y="64" fill="#ffffff">{fmt_int(total_contribs)}</text>
+      <text x="176" y="64" fill="#ff4500">{fmt_int(stars)}</text>
+      <text x="298" y="64" fill="#f4f4f5">{longest_streak}<tspan font-size="22" fill="#71717a">d</tspan></text>
+    </g>
+    <g font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.4" font-weight="700" letter-spacing="1.2" fill="#63636c">
+      <text x="32" y="81">CONTRIBUTIONS</text>
+      <text x="176" y="81">STARS</text>
+      <text x="298" y="81">BEST STREAK</text>
+    </g>
+
+    <rect x="752" y="47" width="5" height="5" fill="#ff4500">
+      <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
     </rect>
-    <text x="872" y="22.5" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="1.1" fill="#71717a">AUTO-SYNCED</text>
+    <text x="868" y="53" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="1.3" fill="#63636c">LAST 12 MONTHS</text>
 
-    <!-- Monumental Unboxed KPI Row -->
-    <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="36" font-weight="900" letter-spacing="-1.6">
-      <text x="28" y="84" fill="#ffffff">{fmt_int(total_contribs)}</text>
-      <text x="180" y="84" fill="#ff4500">{fmt_int(stars)}</text>
-      <text x="308" y="84" fill="#f4f4f5">{longest_streak}<tspan font-size="20" fill="#71717a">d</tspan></text>
-      <text x="444" y="84" fill="#f4f4f5">{fmt_int(max_day)}</text>
-    </g>
-    <g font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#63636c">
-      <text x="28" y="100">COMMITS / 12M</text>
-      <text x="180" y="100">STARS · {forks} FORKS</text>
-      <text x="308" y="100">STREAK (NOW {current_streak}D)</text>
-      <text x="444" y="100">MAX SINGLE DAY</text>
-    </g>
-    <text x="872" y="76" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.5" letter-spacing="1.1" fill="#52525b">ACTIVE DAYS</text>
-    <text x="872" y="96" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="14" font-weight="700" fill="#d4d4d8">{active_days}<tspan fill="#52525b"> / {total_days}</tspan></text>
+    <!-- Single Quiet Peak Guideline -->
+    <line x1="{x0:.0f}" y1="{y_top:.1f}" x2="{x1:.0f}" y2="{y_top:.1f}" stroke="#18181f" stroke-width="1" stroke-dasharray="2 6"/>
+    <line x1="{pk_x:.1f}" y1="{pk_y:.1f}" x2="{pk_x:.1f}" y2="{y_bot:.1f}" stroke="#ff4500" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 4"/>
 
-    <!-- 3D Isometric City Skyline -->
-    {plinth_left}
-    {plinth_right}
-    {plinth}
-    {lidar_sweep}
-    {"".join(prisms)}
-    {"".join(beacons)}
-    {"".join(month_ticks)}
-    {"".join(leg_parts)}
+    <!-- Baseline + Minimal Ticks + Month Labels -->
+    <line x1="{x0:.0f}" y1="{y_bot:.1f}" x2="{x1:.0f}" y2="{y_bot:.1f}" stroke="#26262e" stroke-width="1"/>
+    {"".join(ticks)}
+    {"".join(month_labels)}
 
-    <!-- Bottom Weekly Seismic Pulse (with traveling trace + contour-riding spark) -->
-    <text x="28" y="397" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="1.2" fill="#52525b">WEEKLY VELOCITY</text>
-    <text x="872" y="397" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="1.1" fill="#ff8a4c">PEAK · {pk_w_val} / WK</text>
-    <path d="{sp_area}" fill="url(#spArea)"/>
-    <path d="{sp_line}" stroke="#ff4500" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
-    <path d="{sp_line}" stroke="#fff0e6" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="56 960" fill="none">
-      <animate attributeName="stroke-dashoffset" from="1016" to="0" dur="5.2s" repeatCount="indefinite"/>
+    <!-- Precision Waveform Area + Luminous Stroke -->
+    <path d="{area_d}" fill="url(#waveArea)"/>
+    <path d="{line_d}" stroke="url(#waveStroke)" stroke-width="2.2" stroke-linecap="round" fill="none" filter="url(#waveGlow)"/>
+
+    <!-- Smooth Traveling Highlight Pulse -->
+    <path d="{line_d}" stroke="#ffebe0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="64 1200" fill="none">
+      <animate attributeName="stroke-dashoffset" from="1264" to="0" dur="5.8s" repeatCount="indefinite"/>
     </path>
-    <circle r="3.4" fill="#fff0e6" stroke="#ff4500" stroke-width="1.3">
-      <animateMotion dur="5.2s" repeatCount="indefinite" path="{sp_line}"/>
+    <circle r="3.4" fill="#ffebe0" stroke="#ff4500" stroke-width="1.3">
+      <animateMotion dur="5.8s" repeatCount="indefinite" path="{line_d}"/>
     </circle>
-    <circle cx="{pk_wx:.1f}" cy="{pk_wy:.1f}" r="2.8" fill="#fff0e6" stroke="#ff4500" stroke-width="1.3"/>
-    <text x="28" y="444" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.2" letter-spacing="1.0" fill="#3f3f46">COMMIT ACTIVITY  ·  PAST 52 WEEKS</text>
-    <text x="872" y="444" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.2" letter-spacing="1.0" fill="#3f3f46">GITHUB GRAPHQL → OUTPUT</text>
+
+    <!-- Peak Dot + Expanding Sonar Ring + Quiet Label -->
+    <circle cx="{pk_x:.1f}" cy="{pk_y:.1f}" r="4" fill="none" stroke="#ff4500" stroke-width="1">
+      <animate attributeName="r" values="3;13" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.7;0" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="{pk_x:.1f}" cy="{pk_y:.1f}" r="3.6" fill="#ffebe0" stroke="#ff4500" stroke-width="1.5"/>
+    <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="1.0" fill="#ff8a4c">PEAK · {pk_val}/WK</text>
   </g>
 </svg>
 """
