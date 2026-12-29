@@ -1,38 +1,22 @@
 <div align="center">
-
-<img src="./assets/header.svg" width="100%" alt="Bir Mehto" />
-
-<br/>
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-1a1b27?style=flat-square&logo=vercel&logoColor=7aa2f7)](https://birmehto.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-1a1b27?style=flat-square&logo=linkedin&logoColor=7aa2f7)](https://linkedin.com/in/birmehto)
-[![X](https://img.shields.io/badge/@BirMehto-1a1b27?style=flat-square&logo=x&logoColor=7aa2f7)](https://twitter.com/BirMehto)
-[![Email](https://img.shields.io/badge/Email-1a1b27?style=flat-square&logo=gmail&logoColor=7aa2f7)](mailto:birmehto@gmail.com)
-[![Coffee](https://img.shields.io/badge/Coffee-1a1b27?style=flat-square&logo=buy-me-a-coffee&logoColor=e0af68)](https://buymeacoffee.com/birmehto)
-<img src="https://komarev.com/ghpvc/?username=birmehto&style=flat-square&color=7aa2f7&label=Views" alt="Views" />
-
-<br/>
-
-<img src="./assets/bento.svg" width="100%" alt="birmehto terminal and bio" />
-
-<br/>
-
-<img src="./assets/stack.svg" width="100%" alt="Languages & Tools" />
-
-<br/>
-
-<a href="https://github.com/birmehto/Freedium"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-freedium.svg" width="49%" alt="Freedium" /></a>
-<a href="https://github.com/birmehto/jsonic"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-jsonic.svg" width="49%" alt="jsonic" /></a>
-<br/>
-<a href="https://github.com/birmehto/riverpod_timeline"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-riverpod.svg" width="49%" alt="riverpod_timeline" /></a>
-<a href="https://github.com/birmehto/DropX"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dropx.svg" width="49%" alt="DropX" /></a>
-
-</div>
-
-<p align="right">
-  <a href="https://github.com/birmehto?tab=repositories">All repositories →</a>
+<img src="./assets/header.svg" width="100%" alt="Bir Mehto — Flutter, Rust FFI, Android Security" />
+<p align="center">
+<a href="https://birmehto.vercel.app/"><img src="./assets/btn-portfolio.svg" height="28" alt="Portfolio" /></a>
+<a href="https://linkedin.com/in/birmehto"><img src="./assets/btn-linkedin.svg" height="28" alt="LinkedIn" /></a>
+<a href="https://twitter.com/BirMehto"><img src="./assets/btn-x.svg" height="28" alt="X" /></a>
+<a href="mailto:birmehto@gmail.com"><img src="./assets/btn-email.svg" height="28" alt="Email" /></a>
+<a href="https://buymeacoffee.com/birmehto"><img src="./assets/btn-coffee.svg" height="28" alt="Buy Me a Coffee" /></a>
+<img src="https://komarev.com/ghpvc/?username=birmehto&style=for-the-badge&color=ff4500&label=VIEWS" height="28" alt="Profile Views" />
 </p>
-
-<div align="center">
-  <img alt="Contribution Activity" src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg" width="100%" />
+<img src="./assets/manifest.svg" width="100%" alt="Ethos, Runtime & Focus" />
+<img src="https://raw.githubusercontent.com/birmehto/birmehto/output/contributions.svg" width="100%" alt="3D Isometric Contribution Skyline" />
+<a href="https://github.com/birmehto/Freedium"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-freedium.svg" width="100%" alt="01 Freedium" /></a>
+<a href="https://github.com/birmehto/jsonic"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-jsonic.svg" width="100%" alt="02 jsonic" /></a>
+<a href="https://github.com/birmehto/DexRay"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dexray.svg" width="100%" alt="03 DexRay" /></a>
+<a href="https://github.com/birmehto/riverpod_timeline"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-riverpod.svg" width="100%" alt="04 riverpod_timeline" /></a>
+<a href="https://github.com/birmehto/DropX"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dropx.svg" width="100%" alt="05 DropX" /></a>
+<a href="https://github.com/birmehto/dart-ai"><img src="https://raw.githubusercontent.com/birmehto/birmehto/output/card-dart-ai.svg" width="100%" alt="06 dart-ai" /></a>
+<p align="center"><sub>Also built: <a href="https://github.com/birmehto/kitmedia">kitmedia</a> · <a href="https://github.com/birmehto/orb">orb</a> · <a href="https://pub.dev/packages/yt_extractor">yt_extractor</a> / <a href="https://github.com/birmehto?tab=repositories">All repositories →</a></sub></p>
+<img src="./assets/stack.svg" width="100%" alt="Stack & Pipeline" />
+<img src="./assets/footer.svg" width="100%" alt="Bir Mehto — End of Transmission" />
 </div>
