@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="68" viewBox="0 0 900 68" fill="none">
+  <rect x="0" y="0" width="900" height="68" fill="#000000"/>
+  
+  
+  
+
+  <!-- Index -->
+  <text x="28" y="37.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="10.2" font-weight="700" fill="#ff4500">04</text>
+
+  <!-- Project Name & Descriptor -->
+  <text x="64" y="31.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="21" font-weight="900" letter-spacing="-0.8" fill="#ffffff">riverpod_timeline</text>
+  <text x="64" y="48.0" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', 'Segoe UI', sans-serif" font-size="12" fill="#8b8b96">State-inspection &amp; time-travel debugging for Riverpod</text>
+
+  <!-- Stack Meta -->
+  <text x="518" y="37.5" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="9.4" font-weight="600" letter-spacing="0.8" fill="#63636c">DART · PUB.DEV</text>
+
+  <!-- Bespoke Micro Schematic -->
+  <g transform="translate(692, 14.0)">
+    
+      <line x1="6" y1="20" x2="52" y2="20" stroke="#3f3f4a" stroke-width="1.3"/>
+      <line x1="6" y1="20" x2="34" y2="20" stroke="#ff4500" stroke-width="1.6">
+        <animate attributeName="x2" values="34;48;22;34" dur="4.4s" repeatCount="indefinite"/>
+      </line>
+      <circle cx="10" cy="20" r="3" fill="#000000" stroke="#a1a1aa" stroke-width="1.2"/>
+      <circle cx="22" cy="20" r="3" fill="#000000" stroke="#a1a1aa" stroke-width="1.2"/>
+      <circle cx="34" cy="20" r="3" fill="#000000" stroke="#a1a1aa" stroke-width="1.2"/>
+      <circle cx="48" cy="20" r="2.6" fill="#000000" stroke="#52525b" stroke-width="1"/>
+      <circle cx="34" cy="20" r="4.2" fill="#ff4500" stroke="#fff0e6" stroke-width="0.9">
+        <animate attributeName="cx" values="34;48;22;34" dur="4.4s" repeatCount="indefinite"/>
+      </circle>
+    
+  </g>
+
+  <!-- Right Live Stat + Arrow -->
+  <text x="844" y="38.5" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="12.5" font-weight="700" fill="#f4f4f5">v1.1.2</text>
+  <text x="872" y="38.5" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, monospace" font-size="14" font-weight="700" fill="#52525b">↗</text>
+
+  <!-- Razor Bottom Rule -->
+  <line x1="0" y1="67.5" x2="900" y2="67.5" stroke="#202028" stroke-width="1"/>
+</svg>
